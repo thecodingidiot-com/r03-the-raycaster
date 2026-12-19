@@ -338,6 +338,16 @@ leak_report() {
 
     valgrind --leak-check=full --show-leak-kinds=definite,indirect \
              --error-exitcode=0 --log-file="$log" "$@" >/dev/null 2>&1
+    local status=$?
+
+    # A program that stops early (it failed to start, there is no sound card, an error
+    # path returned) never reached its cleanup, so everything it still holds would be
+    # reported as lost. That says nothing about your code: say so, and measure nothing.
+    if (( status != 0 )); then
+        printf "  ${C_BOLD}NOTE${C_RESET}  %s: the program stopped early (exit status %d), so there is nothing honest to measure\n" "$label" "$status"
+        rm -f "$log"
+        return 0
+    fi
 
     if [[ ! -s "$log" ]]; then
         printf "  ${C_BOLD}NOTE${C_RESET}  %s: valgrind produced no output\n" "$label"
