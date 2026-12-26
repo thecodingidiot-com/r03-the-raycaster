@@ -36,7 +36,8 @@ height and texture. No true 3D geometry — every wall is a flat, full-
 height grid cell; the illusion is entirely a loop over screen columns.
 
 - A camera with a world position and `forward`/`right` unit vectors,
-  reused unchanged from r01/r02 — the field of view is a `right`-scaled
+  from r01/r02 with `right` turned the other way, because this map's `y`
+  axis points down — the field of view is a `right`-scaled
   "camera plane" blended with `forward`, not a separate cast angle.
 - A plain-text map file (floor colour, ceiling colour, then the grid
   itself: `1` wall, `0` floor, `N`/`S`/`E`/`W` player start), loaded
